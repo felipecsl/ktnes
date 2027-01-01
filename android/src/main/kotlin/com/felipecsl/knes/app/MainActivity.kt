@@ -125,6 +125,7 @@ class MainActivity : AppCompatActivity(), Runnable {
     director = Director(cartridgeData)
     glSprite.director = director
     staticDirector = director
+    invalidateOptionsMenu()
     handler.post(this)
   }
 
@@ -145,6 +146,8 @@ class MainActivity : AppCompatActivity(), Runnable {
 
   override fun onCreateOptionsMenu(menu: Menu?): Boolean {
     menuInflater.inflate(R.menu.menu_main, menu)
+    menu?.findItem(R.id.action_save_state)?.isEnabled = this::director.isInitialized
+    menu?.findItem(R.id.action_restore_state)?.isEnabled = this::director.isInitialized
     return true
   }
 
